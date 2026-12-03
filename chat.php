@@ -154,7 +154,7 @@ $allUsers = $chat->getAllUsers($currentUserId);
                 <?php if (is_array($messages) && count($messages) > 0): ?>
                     <?php foreach ($messages as $msg): 
                         $isOutgoing = ($msg['outgoing_msg_id'] == $currentUserId);
-                        $msgContent = htmlspecialchars($msg['msg']);
+                        $msgContent = htmlspecialchars(html_entity_decode($msg['msg'], ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES, 'UTF-8');
                         
                         // Detect links and make them clickable
                         $urlPattern = '/(https?:\/\/[^\s]+)/i';
@@ -393,6 +393,14 @@ $allUsers = $chat->getAllUsers($currentUserId);
             const div = document.createElement('div');
             div.textContent = text;
             return div.innerHTML;
+        }
+
+        // Messages are stored HTML-escaped; turn entities back into text
+        // before escaping once for display (otherwise &apos; shows up literally).
+        function decodeEntities(text) {
+            const ta = document.createElement('textarea');
+            ta.innerHTML = text;
+            return ta.value;
         }
 
         // Send button click
@@ -675,7 +683,7 @@ $allUsers = $chat->getAllUsers($currentUserId);
             
             if (msg.msg) {
                 // Convert URLs to links
-                let text = escapeHtml(msg.msg);
+                let text = escapeHtml(decodeEntities(msg.msg));
                 const urlPattern = /(https?:\/\/[^\s]+)/gi;
                 text = text.replace(urlPattern, '<a href="$1" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">$1</a>');
                 content += `<div class="chat-message-bubble">${text}</div>`;

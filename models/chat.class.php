@@ -421,7 +421,7 @@ class Chat {
 				
 				// Handle different message types
 				if (!empty($result['msg'])) {
-					$output = html_entity_decode($result['msg']);
+					$output = html_entity_decode($result['msg'], ENT_QUOTES | ENT_HTML5, 'UTF-8');
 					if (mb_strlen($output, 'UTF-8') > $maxLen) {
 						$output = $you . mb_substr($output, 0, $maxLen, 'UTF-8') . "...";
 					} else {

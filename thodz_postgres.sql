@@ -16,6 +16,7 @@ CREATE TABLE users (
     email VARCHAR(256) NOT NULL UNIQUE,
     password VARCHAR(256) NOT NULL,
     profileimg VARCHAR(256) NOT NULL DEFAULT '',
+    coverimg VARCHAR(256) NOT NULL DEFAULT '',
     isemailconfirmed SMALLINT NOT NULL DEFAULT 0,
     token VARCHAR(10) NOT NULL DEFAULT '',
     likes INTEGER NOT NULL DEFAULT 0,
