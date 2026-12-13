@@ -306,11 +306,18 @@ $currentUserImg = $images->get_thumb_profile($currentUser['profileimg']);
 
                             <?php if (!empty($POST['post'])): ?>
                             <div class="post-content">
-                                <p class="post-text"><?php echo html_entity_decode($POST['post']); ?></p>
+                                <p class="post-text"><?php echo Security::makeLinksClickable(html_entity_decode($POST['post'])); ?></p>
                             </div>
                             <?php endif; ?>
 
-                            <?php if (!empty($postImage) && file_exists($postImage)): ?>
+                            <?php if (!empty($postImage) && ($POST['has_image'] ?? 0) == 2): ?>
+                            <div class="post-pdf">
+                                <a href="<?php echo htmlspecialchars($postImage); ?>" target="_blank" class="pdf-link">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <span>View PDF Document</span>
+                                </a>
+                            </div>
+                            <?php elseif (!empty($postImage) && file_exists($postImage)): ?>
                             <img src="<?php echo htmlspecialchars($postImage); ?>" alt="Post image" class="post-image">
                             <?php endif; ?>
 

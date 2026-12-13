@@ -8,6 +8,10 @@ services:
       - "8080:80"
     volumes:
       - .:/var/www/html
+      # Uploaded media lives in a named volume: the bind mount above would
+      # otherwise hide the image's uploads/ folder, which is owned by
+      # www-data, and every upload would fail with "permission denied".
+      - uploads:/var/www/html/uploads
     depends_on:
       db:
         condition: service_healthy
@@ -37,3 +41,4 @@ services:
 
 volumes:
   db_data:
+  uploads:

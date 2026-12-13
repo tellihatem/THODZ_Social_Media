@@ -127,7 +127,7 @@ elseif ($action == 'chatusers'){
 	            <img src='".$user_chat_profile_img."' alt=''>
 	            <div class='details'>
 	              <span>".html_entity_decode($user_chat['fname']) . ' ' .html_entity_decode($user_chat['lname'])."</span>
-	              <p>".$lastMessage."</p>
+	              <p>".htmlspecialchars($lastMessage, ENT_QUOTES, 'UTF-8')."</p>
 	            </div>
 	          </div>
 	          <div class='status-dot ".$offline."'><i class='fas fa-circle'></i></div>
@@ -170,7 +170,7 @@ elseif ($action == 'chatsearch'){
 	            <img src='".$user_chat_profile_img."' alt=''>
 	            <div class='details'>
 	              <span>".html_entity_decode($user_chat['fname']) . ' ' .html_entity_decode($user_chat['lname'])."</span>
-	              <p>".$lastMessage."</p>
+	              <p>".htmlspecialchars($lastMessage, ENT_QUOTES, 'UTF-8')."</p>
 	            </div>
 	          </div>
 	          <div class='status-dot ".$offline."'><i class='fas fa-circle'></i></div>
@@ -200,7 +200,7 @@ elseif ($action == 'chatmessages'){
 			if (is_array($messages)){
 				foreach($messages as $message){
 					// Decode then re-encode for safe display (prevents double-encoding)
-					$safeMsg = htmlspecialchars(html_entity_decode($message['msg']), ENT_QUOTES, 'UTF-8');
+					$safeMsg = htmlspecialchars(html_entity_decode($message['msg'], ENT_QUOTES | ENT_HTML5, 'UTF-8'), ENT_QUOTES, 'UTF-8');
 					$safeProfileImg = htmlspecialchars($chat_user['profileimg'], ENT_QUOTES, 'UTF-8');
 					if ($message['outgoing_msg_id'] == $uid){ //that mean he is the sender
 						echo "<div class='chat outgoing'>

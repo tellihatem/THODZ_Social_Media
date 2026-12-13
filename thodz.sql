@@ -53,6 +53,9 @@ CREATE TABLE `messages` (
   `incoming_msg_id` int(11) NOT NULL,
   `outgoing_msg_id` int(11) NOT NULL,
   `msg` text NOT NULL,
+  `image` varchar(256) DEFAULT NULL,
+  `audio` varchar(256) DEFAULT NULL,
+  `is_read` tinyint(1) NOT NULL DEFAULT 0,
   `date` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`mid`)
 ) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4;
@@ -64,7 +67,7 @@ CREATE TABLE `messages` (
 
 LOCK TABLES `messages` WRITE;
 /*!40000 ALTER TABLE `messages` DISABLE KEYS */;
-INSERT INTO `messages` VALUES (1,2,1,'hello','2022-05-27 16:07:43'),(2,2,1,'what are you doing','2022-05-27 16:48:29'),(3,2,1,'doing fine','2022-05-27 16:49:52'),(4,2,1,'?','2022-05-27 16:50:48'),(5,2,1,'.','2022-05-27 16:53:36'),(6,1,2,'hola','2022-05-27 17:05:37'),(7,1,2,'i&#039;m doing fine','2022-05-27 17:06:06'),(8,1,2,'what about you ?','2022-05-27 17:07:14'),(9,2,1,'fine','2022-05-27 17:09:01'),(10,1,2,'we are making great advance in our chat','2022-05-27 17:10:14'),(11,2,1,'yeah i see','2022-05-27 17:10:43'),(12,2,1,'did it scroll down when you get the message','2022-05-27 17:12:14'),(13,1,2,'yes it work fine','2022-05-27 17:13:00'),(14,1,2,'we need now to get the message crypted','2022-05-27 17:14:51'),(15,2,1,'ok let&#039;s work on it tomorrow i&#039;m so tired','2022-05-27 17:15:39');
+INSERT INTO `messages` (`mid`, `incoming_msg_id`, `outgoing_msg_id`, `msg`, `date`) VALUES (1,2,1,'hello','2022-05-27 16:07:43'),(2,2,1,'what are you doing','2022-05-27 16:48:29'),(3,2,1,'doing fine','2022-05-27 16:49:52'),(4,2,1,'?','2022-05-27 16:50:48'),(5,2,1,'.','2022-05-27 16:53:36'),(6,1,2,'hola','2022-05-27 17:05:37'),(7,1,2,'i&#039;m doing fine','2022-05-27 17:06:06'),(8,1,2,'what about you ?','2022-05-27 17:07:14'),(9,2,1,'fine','2022-05-27 17:09:01'),(10,1,2,'we are making great advance in our chat','2022-05-27 17:10:14'),(11,2,1,'yeah i see','2022-05-27 17:10:43'),(12,2,1,'did it scroll down when you get the message','2022-05-27 17:12:14'),(13,1,2,'yes it work fine','2022-05-27 17:13:00'),(14,1,2,'we need now to get the message crypted','2022-05-27 17:14:51'),(15,2,1,'ok let&#039;s work on it tomorrow i&#039;m so tired','2022-05-27 17:15:39');
 /*!40000 ALTER TABLE `messages` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -115,12 +118,13 @@ CREATE TABLE `users` (
   `email` varchar(256) NOT NULL,
   `password` varchar(256) NOT NULL,
   `profileimg` varchar(256) NOT NULL,
-  `isEmailConfirmed` tinyint(1) NOT NULL,
+  `coverimg` varchar(256) NOT NULL DEFAULT '',
+  `isemailconfirmed` tinyint(1) NOT NULL,
   `token` varchar(10) NOT NULL,
   `likes` int(11) NOT NULL,
   `about` text NOT NULL,
   `status` varchar(8) NOT NULL,
-  `datecreate` timestamp NOT NULL DEFAULT current_timestamp(),
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`uid`)
 ) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -131,7 +135,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Demo','UserOne','male','user1@example.com','THODZ81dc9bdb52d04dc20036dbd8313ed055','THODZ_6288de33c464f6.53517784.jpg',1,'',2,'','offline','2022-05-21 12:40:45'),(2,'Demo','UserTwo','male','user2@example.com','THODZ81dc9bdb52d04dc20036dbd8313ed055','THODZ_6288de6a0a9555.11391244.jpg',1,'token123',3,'','offline','2022-05-21 12:41:00'),(3,'Demo','UserThree','male','user3@example.com','THODZ81dc9bdb52d04dc20036dbd8313ed055','THODZ_6288edd4e58e93.18530051.jpg',1,'',3,'','offline','2022-05-21 12:41:20');
+INSERT INTO `users` (`uid`, `fname`, `lname`, `gender`, `email`, `password`, `profileimg`, `isemailconfirmed`, `token`, `likes`, `about`, `status`, `created_at`) VALUES (1,'Demo','UserOne','male','user1@example.com','THODZ81dc9bdb52d04dc20036dbd8313ed055','THODZ_6288de33c464f6.53517784.jpg',1,'',2,'','offline','2022-05-21 12:40:45'),(2,'Demo','UserTwo','male','user2@example.com','THODZ81dc9bdb52d04dc20036dbd8313ed055','THODZ_6288de6a0a9555.11391244.jpg',1,'token123',3,'','offline','2022-05-21 12:41:00'),(3,'Demo','UserThree','male','user3@example.com','THODZ81dc9bdb52d04dc20036dbd8313ed055','THODZ_6288edd4e58e93.18530051.jpg',1,'',3,'','offline','2022-05-21 12:41:20');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

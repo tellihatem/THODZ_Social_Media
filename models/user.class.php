@@ -247,7 +247,9 @@ class User {
 				$limit = 10 - sizeof($output);
 			}
 			if ($limit > 0){
-				$stmt = $this->_link->prepare("SELECT * FROM users WHERE uid != ? ORDER BY RANDOM() LIMIT ?");
+				// RANDOM() is PostgreSQL; MySQL/MariaDB call it RAND().
+				$random = Database::isPostgres() ? 'RANDOM()' : 'RAND()';
+				$stmt = $this->_link->prepare("SELECT * FROM users WHERE uid != ? ORDER BY $random LIMIT ?");
 				$stmt->bindParam(1,$id,PDO::PARAM_INT);
 				$stmt->bindParam(2,$limit,PDO::PARAM_INT);
 				$stmt->execute();
@@ -272,7 +274,15 @@ class User {
 				}
 			}
 			if (isset($output) && is_array($output)){
-				return $output;
+				// A friend-of-friend followed by several of my friends is found
+				// once per friend; keep each suggested user only once.
+				$unique = [];
+				foreach ($output as $suggested){
+					if (is_array($suggested) && isset($suggested['uid']) && !isset($unique[$suggested['uid']])){
+						$unique[$suggested['uid']] = $suggested;
+					}
+				}
+				return array_values($unique);
 			}
 		}
 		return false;
